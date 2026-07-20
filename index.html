@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Serra</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b0b0b;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .card {
+      max-width: 1280px;
+      width: 100%;
+      background: #111111;
+      border-radius: 2rem;
+      padding: 1.5rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.8);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      transition: all 0.2s ease;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('imagens/wallpaper.jpg') no-repeat center center/cover;
+      opacity: 0.20;
+      filter: saturate(0.6) brightness(0.8);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* NAVBAR COM BARRA VERDE */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #0a1f0a 0%, #0d2b0d 50%, #0f3a0f 100%);
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      border: 1px solid rgba(46, 160, 67, 0.3);
+      box-shadow: 0 0 30px rgba(46, 160, 67, 0.08), inset 0 1px 0 rgba(46, 160, 67, 0.1);
+      backdrop-filter: blur(4px);
+      position: relative;
+    }
+
+    .navbar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 60px;
+      background: linear-gradient(90deg, transparent, rgba(46, 160, 67, 0.05), transparent);
+      pointer-events: none;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .logo-link:hover {
+      transform: scale(1.03);
+      filter: drop-shadow(0 0 30px rgba(46, 160, 67, 0.3));
+    }
+
+    .logo-img {
+      height: 90px;
+      width: auto;
+      max-width: 320px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 20px rgba(46, 160, 67, 0.15));
+      transition: filter 0.3s ease;
+    }
+
+    .logo-text-fallback {
+      display: none;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(46, 160, 67, 0.3);
+    }
+
+    .logo-img:not([src]), .logo-img[src=""] {
+      display: none;
+    }
+    .logo-img:not([src]) + .logo-text-fallback,
+    .logo-img[src=""] + .logo-text-fallback {
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      color: #e0f0e0;
+      font-weight: 450;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #d4ecd4;
+      text-decoration: none;
+      transition: 0.2s;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 3px;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      border-bottom-color: #2ea043;
+    }
+
+    .btn-chat {
+      background: #2ea043;
+      color: #ffffff !important;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      border: none;
+      transition: 0.2s;
+      box-shadow: 0 4px 16px rgba(46, 160, 67, 0.25);
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-chat i {
+      font-size: 0.8rem;
+    }
+
+    .btn-chat:hover {
+      background: #3db854;
+      transform: scale(1.02);
+      box-shadow: 0 6px 24px rgba(46, 160, 67, 0.4);
+    }
+
+    /* HERO COM OVERLAY MAIS ESCURO E EFEITO VIDRO */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      margin: 0.5rem 0 1.5rem;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 380px;
+      position: relative;
+      background: url('imagens/banner1.png') no-repeat center center/cover;
+      background-size: cover;
+      border: 1px solid rgba(46, 160, 67, 0.15);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1;
+    }
+
+    .hero-content {
+      flex: 1 1 100%;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      margin: 1.5rem;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .hero-content:hover {
+      background: rgba(0, 0, 0, 0.30);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-subtitle {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #8fd9a0;
+      margin-bottom: 1rem;
+      background: rgba(46, 160, 67, 0.12);
+      border: 1px solid rgba(46, 160, 67, 0.2);
+      padding: 0.3rem 1.2rem;
+      border-radius: 60px;
+      display: inline-block;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.8rem;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content h1 .highlight {
+      background: linear-gradient(135deg, #2ea043, #5ae07a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+
+    /* ⭐ BOTÕES DO HERO - 4 botões */
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: 0.3s ease;
+      letter-spacing: 0.3px;
+      border: 1.5px solid transparent;
+    }
+
+    .btn-hero.portfolio {
+      background: transparent;
+      color: #2ea043;
+      border-color: #2ea043;
+    }
+
+    .btn-hero.portfolio:hover {
+      background: #2ea043;
+      color: #ffffff;
+      transform: scale(1.05);
+      box-shadow: 0 8px 30px rgba(46, 160, 67, 0.3);
+    }
+
+    .btn-hero.contact {
+      background: #2ea043;
+      color: #ffffff;
+      border-color: #2ea043;
+    }
+
+    .btn-hero.contact:hover {
+      background: #3db854;
+      transform: scale(1.05);
+      box-shadow: 0 8px 30px rgba(46, 160, 67, 0.4);
+    }
+
+    .btn-hero.pinterest {
+      background: transparent;
+      color: #e60023;
+      border-color: #e60023;
+    }
+
+    .btn-hero.pinterest:hover {
+      background: #e60023;
+      color: #ffffff;
+      transform: scale(1.05);
+      box-shadow: 0 8px 30px rgba(230, 0, 35, 0.3);
+    }
+
+    /* ⭐ BOTÃO TABELA DE VALORES - dourado/destaque */
+    .btn-hero.pricing {
+      background: transparent;
+      color: #f5c842;
+      border-color: #f5c842;
+    }
+
+    .btn-hero.pricing:hover {
+      background: #f5c842;
+      color: #0b0b0b;
+      transform: scale(1.05);
+      box-shadow: 0 8px 30px rgba(245, 200, 66, 0.3);
+    }
+
+    .btn-hero i {
+      font-size: 0.9rem;
+    }
+
+    .intro-text {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(2px);
+      padding: 1.2rem 1.5rem;
+      border-radius: 24px;
+      border: 1px solid #262626;
+      margin: 1rem 0 1.5rem;
+      color: #d0d0d0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .intro-text i {
+      color: #2ea043;
+      margin-right: 6px;
+    }
+
+    .intro-text strong {
+      color: #f0e3d4;
+    }
+
+    .projects-section {
+      margin: 2rem 0 2rem;
+    }
+
+    .projects-section .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #f0e3d4;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .projects-section .section-title i {
+      color: #2ea043;
+      margin-right: 10px;
+    }
+
+    .carousel-container {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0a0a0a;
+      border: 1px solid #2a2a2a;
+    }
+
+    .carousel-container .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel-container .carousel-slide {
+      min-width: 100%;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .carousel-container .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-container .carousel-slide .slide-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1a1a1a;
+      color: #555;
+      font-size: 1rem;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .carousel-container .carousel-slide .slide-fallback i {
+      font-size: 3rem;
+      color: #2ea043;
+      opacity: 0.4;
+    }
+
+    .carousel-container .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .carousel-container .carousel-btn:hover {
+      background: #2ea043;
+      color: #fff;
+      border-color: #2ea043;
+    }
+
+    .carousel-container .carousel-btn.prev {
+      left: 10px;
+    }
+
+    .carousel-container .carousel-btn.next {
+      right: 10px;
+    }
+
+    .carousel-container .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 0 6px 0;
+    }
+
+    .carousel-container .carousel-dots .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #333;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .carousel-container .carousel-dots .dot.active {
+      background: #2ea043;
+      transform: scale(1.2);
+    }
+
+    .carousel-container .carousel-dots .dot:hover {
+      background: #2ea043;
+    }
+
+    .portfolio-link {
+      display: flex;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .portfolio-link a {
+      color: #2ea043;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.5rem 1.5rem;
+      border: 1.5px solid rgba(46, 160, 67, 0.3);
+      border-radius: 60px;
+      transition: 0.3s ease;
+      background: rgba(46, 160, 67, 0.05);
+    }
+
+    .portfolio-link a:hover {
+      background: rgba(46, 160, 67, 0.15);
+      border-color: #2ea043;
+      transform: scale(1.02);
+    }
+
+    .portfolio-link a i {
+      transition: 0.3s ease;
+    }
+
+    .portfolio-link a:hover i {
+      transform: translateX(4px);
+    }
+
+    /* SERVIÇOS SEM VALORES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin: 1.5rem 0 1.5rem;
+    }
+
+    .service-card {
+      background: rgba(20, 20, 20, 0.6);
+      backdrop-filter: blur(6px);
+      border-radius: 20px;
+      padding: 1.5rem 1.2rem;
+      border: 1px solid #2a2a2a;
+      transition: 0.25s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: #2ea043;
+      background: #1a1a1a;
+    }
+
+    .service-card .service-icon {
+      font-size: 2.2rem;
+      color: #2ea043;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .service-card .service-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #f0e3d4;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card .service-desc {
+      color: #b0b0b0;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .service-card .service-features {
+      list-style: none;
+      margin-top: 0.6rem;
+      text-align: left;
+    }
+
+    .service-card .service-features li {
+      color: #b8b8b8;
+      font-size: 0.8rem;
+      padding: 0.15rem 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .service-card .service-features li i {
+      color: #2ea043;
+      font-size: 0.6rem;
+      width: 16px;
+    }
+
+    .contact-section {
+      grid-column: 1 / -1;
+      background: linear-gradient(145deg, #1e1a16, #141210);
+      border: 2px solid #2ea043;
+      border-radius: 24px;
+      padding: 2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: 0 0 30px rgba(46, 160, 67, 0.08);
+      margin-top: 0.5rem;
+    }
+
+    .contact-section .contact-info {
+      flex: 2 1 280px;
+    }
+
+    .contact-section .contact-info h3 {
+      font-size: 1.8rem;
+      color: #f5e7d3;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-section .contact-info h3 i {
+      color: #2ea043;
+      margin-right: 12px;
+    }
+
+    .contact-section .contact-info p {
+      color: #b0b0b0;
+      font-size: 1rem;
+      margin-top: 0.4rem;
+      line-height: 1.6;
+    }
+
+    .contact-section .contact-info .highlight-text {
+      color: #2ea043;
+      font-weight: 500;
+    }
+
+    .contact-section .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .btn-contact {
+      background: #2ea043;
+      color: #fff !important;
+      border: none;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      box-shadow: 0 8px 24px rgba(46, 160, 67, 0.25);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-contact:hover {
+      background: #3db854;
+      transform: scale(1.02);
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #242424;
+      padding: 1.2rem 1.2rem;
+      color: #d0d0d0;
+      font-size: 0.8rem;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      min-height: 70px;
+    }
+
+    .footer-note::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('imagens/1.jpeg') no-repeat center center/cover;
+      opacity: 0.20;
+      filter: brightness(0.6) saturate(0.7);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .footer-note > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-note .brand {
+      color: #2ea043;
+      font-weight: 500;
+    }
+
+    .footer-note .social {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .footer-note .social a {
+      color: #b0b0b0;
+      transition: 0.3s ease;
+      font-size: 1.1rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-note .social a:hover {
+      color: #ffffff;
+      background: #2ea043;
+      border-color: #2ea043;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(46, 160, 67, 0.3);
+    }
+
+    .footer-note .social a i {
+      font-size: 0.95rem;
+    }
+
+    .developer-credit {
+      margin-top: 0.6rem;
+      font-size: 0.6rem;
+      letter-spacing: 1.5px;
+      text-align: center;
+      border-top: 1px solid #1f1f1f;
+      padding-top: 0.6rem;
+      opacity: 0.5;
+      color: #ffffff !important;
+    }
+
+    .developer-credit i {
+      color: #2ea043;
+      font-size: 0.35rem;
+      margin-right: 4px;
+    }
+
+    .developer-credit span {
+      color: #ffffff;
+    }
+
+    /* ========== RESPONSIVO MOBILE ========== */
+    @media (max-width: 850px) {
+      .card {
+        padding: 1rem;
+        border-radius: 1.5rem;
+      }
+
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.8rem 1rem;
+        gap: 0.8rem;
+        border-radius: 40px;
+      }
+
+      .logo {
+        justify-content: center;
+      }
+
+      .logo-img {
+        height: 65px;
+        max-width: 200px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 0.8rem;
+        font-size: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-chat {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.9rem;
+      }
+
+      .hero {
+        min-height: 300px;
+        border-radius: 18px;
+        margin: 0.3rem 0 1rem;
+      }
+
+      .hero-content {
+        padding: 2rem 1.2rem;
+        margin: 1rem;
+      }
+
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .hero-subtitle {
+        font-size: 0.6rem;
+        padding: 0.2rem 1rem;
+        letter-spacing: 2px;
+      }
+
+      .hero-buttons {
+        gap: 0.6rem;
+      }
+
+      .btn-hero {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.75rem;
+      }
+
+      .intro-text {
+        padding: 1rem 1.2rem;
+        font-size: 0.85rem;
+        border-radius: 18px;
+        margin: 0.8rem 0 1rem;
+      }
+
+      .projects-section .section-title {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+      }
+
+      .carousel-container .carousel-slide {
+        height: 200px;
+      }
+
+      .carousel-container .carousel-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.7rem;
+      }
+
+      .carousel-container .carousel-btn.prev {
+        left: 6px;
+      }
+
+      .carousel-container .carousel-btn.next {
+        right: 6px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+      }
+
+      .service-card {
+        padding: 1.2rem 0.8rem;
+      }
+
+      .service-card .service-icon {
+        font-size: 1.8rem;
+      }
+
+      .service-card .service-title {
+        font-size: 0.95rem;
+      }
+
+      .service-card .service-desc {
+        font-size: 0.75rem;
+      }
+
+      .service-card .service-features li {
+        font-size: 0.7rem;
+      }
+
+      .contact-section {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+        border-radius: 20px;
+      }
+
+      .contact-section .contact-info h3 {
+        font-size: 1.4rem;
+      }
+
+      .contact-section .contact-info p {
+        font-size: 0.9rem;
+      }
+
+      .contact-section .contact-buttons {
+        width: 100%;
+      }
+
+      .btn-contact {
+        width: 100%;
+        justify-content: center;
+        font-size: 0.85rem;
+        padding: 0.6rem 1.5rem;
+      }
+
+      .footer-note {
+        flex-direction: column;
+        gap: 0.8rem;
+        text-align: center;
+        padding: 1rem;
+        min-height: 60px;
+        border-radius: 14px;
+      }
+
+      .footer-note .social {
+        gap: 0.6rem;
+      }
+
+      .footer-note .social a {
+        width: 30px;
+        height: 30px;
+      }
+
+      .footer-note .social a i {
+        font-size: 0.85rem;
+      }
+
+      .developer-credit {
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 0.5rem;
+      }
+
+      .card {
+        padding: 0.8rem;
+        border-radius: 1.2rem;
+      }
+
+      .navbar {
+        padding: 0.6rem 0.8rem;
+        border-radius: 30px;
+        gap: 0.6rem;
+      }
+
+      .logo-img {
+        height: 50px;
+        max-width: 150px;
+      }
+
+      .nav-links {
+        gap: 0.5rem;
+        font-size: 0.7rem;
+      }
+
+      .btn-chat {
+        font-size: 0.65rem;
+        padding: 0.25rem 0.7rem;
+        gap: 4px;
+      }
+
+      .hero {
+        min-height: 240px;
+        border-radius: 14px;
+      }
+
+      .hero-content {
+        padding: 1.2rem 0.8rem;
+        margin: 0.8rem;
+        border-radius: 14px;
+      }
+
+      .hero-content h1 {
+        font-size: 1.6rem;
+      }
+
+      .hero-subtitle {
+        font-size: 0.5rem;
+        padding: 0.15rem 0.8rem;
+        letter-spacing: 1.5px;
+      }
+
+      .btn-hero {
+        padding: 0.4rem 1rem;
+        font-size: 0.65rem;
+        gap: 5px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+
+      .service-card {
+        padding: 1rem 0.8rem;
+      }
+
+      .service-card .service-icon {
+        font-size: 1.6rem;
+      }
+
+      .service-card .service-title {
+        font-size: 0.85rem;
+      }
+
+      .service-card .service-desc {
+        font-size: 0.7rem;
+      }
+
+      .service-card .service-features li {
+        font-size: 0.65rem;
+      }
+
+      .carousel-container .carousel-slide {
+        height: 160px;
+      }
+
+      .contact-section {
+        padding: 1.2rem;
+      }
+
+      .contact-section .contact-info h3 {
+        font-size: 1.2rem;
+      }
+
+      .contact-section .contact-info p {
+        font-size: 0.8rem;
+      }
+
+      .btn-contact {
+        font-size: 0.8rem;
+        padding: 0.5rem 1rem;
+      }
+
+      .footer-note {
+        padding: 0.8rem;
+        font-size: 0.7rem;
+      }
+
+      .footer-note .social a {
+        width: 28px;
+        height: 28px;
+      }
+
+      .footer-note .social a i {
+        font-size: 0.75rem;
+      }
+
+      .developer-credit {
+        font-size: 0.5rem;
+      }
+
+      .intro-text {
+        padding: 0.8rem 1rem;
+        font-size: 0.75rem;
+      }
+
+      .portfolio-link a {
+        font-size: 0.7rem;
+        padding: 0.3rem 1rem;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- NAVBAR COM BARRA VERDE -->
+    <div class="navbar">
+      <div class="logo">
+        <a href="#" class="logo-link">
+          <img src="imagens/logo1.png" alt="Studio Serra" class="logo-img">
+        </a>
+        <span class="logo-text-fallback">Studio Serra</span>
+      </div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="https://wa.link/y0g4cc" class="btn-chat"><i class="fas fa-comment"></i> VAMOS CONVERSAR</a>
+      </div>
+    </div>
+
+    <!-- HERO COM OVERLAY MAIS ESCURO E EFEITO VIDRO -->
+    <div class="hero">
+      <div class="hero-content">
+        <span class="hero-subtitle">CRIAÇÃO DE MARCAS &amp; PRESENÇA DIGITAL</span>
+
+        <h1>
+          Transformamos ideias em  <br>
+          <span class="highlight">marcas fortes.</span> 
+        </h1>
+
+        <!-- ⭐ BOTÕES: Portfólio, Entre em Contato, Pinterest e Tabela de Valores -->
+        <div class="hero-buttons">
+          <a href="https://drive.google.com/drive/folders/1QjzOFZu5x2eUcl5ZA7z3eaGr8f1z0Zx7" target="_blank" class="btn-hero portfolio">
+            <i class="fas fa-folder-open"></i> Portfólio
+          </a>
+          <a href="servicos.html" class="btn-hero pricing">
+            <i class="fas fa-table"></i> Nossos Preços
+          </a>
+          <a href="https://br.pinterest.com/studioserradesign/" target="_blank" class="btn-hero pinterest">
+            <i class="fab fa-pinterest"></i> Pinterest
+          </a>
+          
+            <a href="https://wa.link/y0g4cc" target="_blank" class="btn-hero contact">
+            <i class="fas fa-comment"></i> Entre em Contato
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTRODUÇÃO -->
+    <div class="intro-text">
+      <i class="fas fa-quote-left"></i> 
+      <strong>Studio Serra</strong> — Criação de marcas, identidade visual, branding digital, portfólios e websites institucionais. 
+      Confira nossos serviços abaixo e escolha o melhor para o seu negócio.
+    </div>
+
+    <!-- CARROSSEL DE PROJETOS -->
+    <div class="projects-section" id="projetos">
+      <div class="section-title">
+        <i class="fas fa-folder-open"></i> Meus Projetos
+      </div>
+
+      <div class="carousel-container">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide">
+            <img src="imagens/projeto1.png" alt="Projeto 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="slide-fallback" style="display:none;">
+              <i class="fas fa-image"></i>
+              <span>Projeto 1</span>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <img src="imagens/projeto2.png" alt="Projeto 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="slide-fallback" style="display:none;">
+              <i class="fas fa-image"></i>
+              <span>Projeto 2</span>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <img src="imagens/projeto5.png" alt="Projeto 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="slide-fallback" style="display:none;">
+              <i class="fas fa-image"></i>
+              <span>Projeto 3</span>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <img src="imagens/projeto4.png" alt="Projeto 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="slide-fallback" style="display:none;">
+              <i class="fas fa-image"></i>
+              <span>Projeto 4</span>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <img src="imagens/sa.png" alt="Projeto 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="slide-fallback" style="display:none;">
+              <i class="fas fa-image"></i>
+              <span>Projeto 5</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-btn prev" id="prevBtn" aria-label="Slide anterior">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-btn next" id="nextBtn" aria-label="Próximo slide">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="carousel-dots" id="carouselDots"></div>
+
+      <div class="portfolio-link">
+        <a href="https://drive.google.com/drive/folders/1QjzOFZu5x2eUcl5ZA7z3eaGr8f1z0Zx7">
+          <i class="fas fa-arrow-right"></i> Clique aqui para ver o portfólio completo
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- SERVIÇOS - SEM VALORES -->
+    <div class="services-grid" id="servicos">
+
+      <div class="service-card">
+        <span class="service-icon"><i class="fas fa-pen-nib"></i></span>
+        <div class="service-title">Criação de Logotipo</div>
+        <div class="service-desc">
+          Logotipos exclusivos e profissionais para sua marca, com versões para redes sociais e impressão.
+        </div>
+        <ul class="service-features">
+          <li><i class="fas fa-check"></i> Logo exclusiva e autoral</li>
+          <li><i class="fas fa-check"></i> Versões para redes e impressão</li>
+          <li><i class="fas fa-check"></i> Arquivos PNG, PDF e SVG</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon"><i class="fas fa-palette"></i></span>
+        <div class="service-title">Identidade Visual</div>
+        <div class="service-desc">
+          Criação da identidade visual completa da sua marca, com paleta de cores, tipografia e manual da marca.
+        </div>
+        <ul class="service-features">
+          <li><i class="fas fa-check"></i> Logotipo + paleta de cores</li>
+          <li><i class="fas fa-check"></i> Tipografia + manual da marca</li>
+          <li><i class="fas fa-check"></i> Cartão de visita e materiais</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon"><i class="fas fa-hashtag"></i></span>
+        <div class="service-title">Branding Digital</div>
+        <div class="service-desc">
+          Presença digital consistente e profissional com templates personalizados e padronização visual.
+        </div>
+        <ul class="service-features">
+          <li><i class="fas fa-check"></i> Perfil para redes sociais</li>
+          <li><i class="fas fa-check"></i> Capas, destaques e templates</li>
+          <li><i class="fas fa-check"></i> Padronização da identidade</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon"><i class="fas fa-laptop-code"></i></span>
+        <div class="service-title">Website Institucional</div>
+        <div class="service-desc">
+          Site profissional e responsivo para sua empresa, com integração de WhatsApp e formulário de contato.
+        </div>
+        <ul class="service-features">
+          <li><i class="fas fa-check"></i> Site responsivo e moderno</li>
+          <li><i class="fas fa-check"></i> Botão WhatsApp + formulário</li>
+          <li><i class="fas fa-check"></i> SEO básico e até 5 páginas</li>
+        </ul>
+      </div>
+
+      <div class="service-card" style="border-color: #2ea043; background: #161616;">
+        <span class="service-icon"><i class="fas fa-briefcase"></i></span>
+        <div class="service-title">Portfólios Institucionais</div>
+        <div class="service-desc">
+          Portfólio profissional para mostrar seus trabalhos com design exclusivo e galeria interativa.
+        </div>
+        <ul class="service-features">
+          <li><i class="fas fa-check"></i> Design exclusivo e moderno</li>
+          <li><i class="fas fa-check"></i> Galeria de projetos interativa</li>
+          <li><i class="fas fa-check"></i> Layout responsivo e integração com redes</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- SEÇÃO ENTRE EM CONTATO -->
+    <div class="contact-section">
+      <div class="contact-info">
+        <h3><i class="fas fa-handshake"></i> Seu próximo projeto começa aqui.</h3>
+        <p>
+          Cada empresa é única, e sua identidade visual também deve ser. 
+          <span class="highlight-text">Entre em contato</span> e receba um orçamento personalizado para transformar sua ideia em uma marca moderna, profissional e memorável.
+        </p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #888;">
+          <i class="fas fa-check-circle" style="color: #2ea043;"></i> Atendimento rápido e personalizado
+        </p>
+      </div>
+      <div class="contact-buttons">
+        <a href="https://wa.link/y0g4cc" class="btn-contact">
+          <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+        </a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-note">
+      <div>
+        <span class="brand">Studio Serra</span> · <span style="color: #999;">Todos os direitos reservados</span>
+      </div>
+      <div class="social">
+        <a href="https://www.instagram.com/studioserradesign" target="_blank" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://drive.google.com/drive/folders/1QjzOFZu5x2eUcl5ZA7z3eaGr8f1z0Zx7" target="_blank" aria-label="Google Drive">
+          <i class="fab fa-google-drive"></i>
+        </a>
+        <a href="https://wa.link/y0g4cc" target="_blank" aria-label="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- RODAPÉ DO DESENVOLVEDOR -->
+    <div class="developer-credit">
+      <i class="fas fa-circle"></i> developed by <span>Pedro Patrasso</span>
+    </div>
+  </div>
+
+  <script>
+    // ========== CARROSSEL DE PROJETOS (5 imagens) ==========
+    const track = document.getElementById('carouselTrack');
+    const slides = track.querySelectorAll('.carousel-slide');
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+    let autoSlideInterval;
+
+    const dotsContainer = document.getElementById('carouselDots');
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.dataset.index = i;
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+    const dots = dotsContainer.querySelectorAll('.dot');
+
+    function goToSlide(index) {
+      if (index < 0) index = totalSlides - 1;
+      if (index >= totalSlides) index = 0;
+      currentIndex = index;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function nextSlide() { goToSlide(currentIndex + 1); }
+    function prevSlide() { goToSlide(currentIndex - 1); }
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      nextSlide();
+      resetAutoSlide();
+    });
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      prevSlide();
+      resetAutoSlide();
+    });
+
+    function startAutoSlide() {
+      autoSlideInterval = setInterval(nextSlide, 4000);
+    }
+    function resetAutoSlide() {
+      clearInterval(autoSlideInterval);
+      startAutoSlide();
+    }
+
+    const carouselContainer = document.querySelector('.carousel-container');
+    carouselContainer.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+    carouselContainer.addEventListener('mouseleave', startAutoSlide);
+    startAutoSlide();
+  </script>
+</body>
+</html>
